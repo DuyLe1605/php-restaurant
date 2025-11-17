@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /restaurant/
+
+# Không rewrite các file/folder tồn tại
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route tất cả request qua index.php
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
