@@ -19,34 +19,6 @@
             min-height: 100vh;
             padding: 1.5rem;
         }
-        :root {
-            --background: 0 0% 100%;
-            --foreground: 222.2 84% 4.9%;
-            --card: 0 0% 100%;
-            --card-foreground: 222.2 84% 4.9%;
-            --border: 214.3 31.8% 91.4%;
-            --input: 214.3 31.8% 91.4%;
-            --primary: 222.2 47.4% 11.2%;
-            --primary-foreground: 210 40% 98%;
-            --ring: 222.2 84% 4.9%;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            background: hsl(var(--background));
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            color: hsl(var(--foreground));
-            padding: 20px;
-        }
         
         .login-container {
             max-width: 420px;
@@ -56,76 +28,37 @@
         .login-card {
             background: hsl(var(--card));
             border: 1px solid hsl(var(--border));
-            border-radius: 8px;
-            padding: 0;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            border-radius: var(--radius);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
         }
         
         .login-header {
-            padding: 32px 24px 24px;
+            padding: 2rem 1.5rem 1.5rem;
             text-align: center;
             border-bottom: 1px solid hsl(var(--border));
         }
         
         .login-header i {
-            font-size: 48px;
-            margin-bottom: 12px;
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
             color: hsl(var(--primary));
         }
         
         .login-header h2 {
-            font-size: 24px;
+            font-size: 1.5rem;
             font-weight: 600;
             color: hsl(var(--foreground));
-            margin: 0 0 4px 0;
-            letter-spacing: -0.025em;
+            margin: 0 0 0.25rem 0;
         }
         
         .login-header p {
-            font-size: 14px;
-            color: hsl(var(--foreground) / 0.6);
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
             margin: 0;
         }
         
         .login-body {
-            padding: 24px;
-        }
-        
-        .form-group {
-            margin-bottom: 16px;
-        }
-        
-        .form-label {
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 8px;
-            color: hsl(var(--foreground));
-        }
-        
-        .form-control {
-            width: 100%;
-            padding: 10px 12px;
-            font-size: 14px;
-            border: 1px solid hsl(var(--input));
-            border-radius: 6px;
-            background: hsl(var(--background));
-            color: hsl(var(--foreground));
-            transition: all 0.15s ease;
-            outline: none;
-        }
-        
-        .form-control:hover {
-            border-color: hsl(var(--foreground) / 0.3);
-        }
-        
-        .form-control:focus {
-            border-color: hsl(var(--ring));
-            box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
-        }
-        
-        .form-control::placeholder {
-            color: hsl(var(--foreground) / 0.4);
+            padding: 1.5rem;
         }
         
         .password-toggle {
@@ -134,18 +67,16 @@
         
         .password-toggle-btn {
             position: absolute;
-            right: 12px;
+            right: 0.75rem;
             top: 50%;
             transform: translateY(-50%);
             background: none;
             border: none;
-            color: hsl(var(--foreground) / 0.5);
+            color: hsl(var(--muted-foreground));
             cursor: pointer;
-            padding: 4px;
+            padding: 0.25rem;
             display: flex;
             align-items: center;
-            justify-content: center;
-            transition: color 0.15s;
         }
         
         .password-toggle-btn:hover {
@@ -155,124 +86,53 @@
         .form-check {
             display: flex;
             align-items: center;
-            margin: 16px 0;
+            margin: 1rem 0;
         }
         
         .form-check-input {
-            width: 16px;
-            height: 16px;
-            margin-right: 8px;
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.5rem;
             cursor: pointer;
-            border: 1px solid hsl(var(--input));
-        }
-        
-        .form-check-input:checked {
-            background-color: hsl(var(--primary));
-            border-color: hsl(var(--primary));
         }
         
         .form-check-label {
-            font-size: 14px;
-            color: hsl(var(--foreground));
+            font-size: 0.875rem;
             cursor: pointer;
             user-select: none;
         }
         
-        .btn-login {
-            width: 100%;
-            padding: 10px 16px;
-            font-size: 14px;
-            font-weight: 500;
-            color: hsl(var(--primary-foreground));
-            background: hsl(var(--primary));
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        
-        .btn-login:hover:not(:disabled) {
-            background: hsl(var(--primary) / 0.9);
-        }
-        
-        .btn-login:active:not(:disabled) {
-            background: hsl(var(--primary) / 0.95);
-        }
-        
-        .btn-login:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        
-        .alert {
-            padding: 12px 16px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            font-size: 14px;
-            display: flex;
-            align-items: start;
-            gap: 8px;
-            border: 1px solid;
-        }
-        
-        .alert-danger {
-            background: hsl(0 84.2% 60.2% / 0.1);
-            border-color: hsl(0 84.2% 60.2% / 0.2);
-            color: hsl(0 84.2% 35%);
-        }
-        
-        .alert-success {
-            background: hsl(142.1 76.2% 36.3% / 0.1);
-            border-color: hsl(142.1 76.2% 36.3% / 0.2);
-            color: hsl(142.1 76.2% 25%);
-        }
-        
-        .alert i {
-            flex-shrink: 0;
-            margin-top: 1px;
-        }
-        
-        .spinner-border-sm {
-            width: 14px;
-            height: 14px;
-            border-width: 2px;
-        }
-        
         .info-box {
-            margin-top: 20px;
-            padding: 16px;
-            background: hsl(var(--foreground) / 0.03);
+            margin-top: 1.25rem;
+            padding: 1rem;
+            background: hsl(var(--muted) / 0.5);
             border: 1px solid hsl(var(--border));
-            border-radius: 6px;
+            border-radius: var(--radius);
             text-align: center;
         }
         
         .info-box p {
-            margin: 0 0 8px 0;
-            font-size: 13px;
-            color: hsl(var(--foreground) / 0.7);
+            margin: 0 0 0.5rem 0;
+            font-size: 0.8125rem;
+            color: hsl(var(--muted-foreground));
         }
         
         .info-box .badge {
             display: inline-block;
-            padding: 4px 8px;
-            font-size: 12px;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
             font-weight: 500;
-            border-radius: 4px;
-            margin: 0 4px;
+            border-radius: calc(var(--radius) - 2px);
+            margin: 0 0.25rem;
         }
         
         .badge-admin {
-            background: hsl(var(--foreground) / 0.1);
+            background: hsl(var(--muted));
             color: hsl(var(--foreground));
         }
         
         .badge-password {
-            background: hsl(var(--foreground) / 0.08);
+            background: hsl(var(--muted));
             color: hsl(var(--foreground) / 0.8);
             font-family: 'Courier New', monospace;
         }
@@ -289,23 +149,17 @@
             </div>
             
             <div class="login-body">
-                <!-- Alert -->
-                <div id="alertBox" class="alert alert-danger d-none" role="alert">
-                    <i class="bi bi-exclamation-circle"></i>
-                    <span id="alertMessage"></span>
-                </div>
-                
                 <!-- Login Form -->
                 <form id="loginForm">
                     <div class="form-group">
                         <label for="username" class="form-label">Tên đăng nhập</label>
-                        <input type="text" class="form-control" id="username" placeholder="Nhập tên đăng nhập" required autocomplete="username">
+                        <input type="text" class="form-control" id="username" placeholder="Nhập tên đăng nhập" autocomplete="username">
                     </div>
                     
                     <div class="form-group">
                         <label for="password" class="form-label">Mật khẩu</label>
                         <div class="password-toggle">
-                            <input type="password" class="form-control" id="password" placeholder="Nhập mật khẩu" required autocomplete="current-password">
+                            <input type="password" class="form-control" id="password" placeholder="Nhập mật khẩu" autocomplete="current-password">
                             <button type="button" class="password-toggle-btn" onclick="togglePassword()">
                                 <i class="bi bi-eye" id="toggleIcon"></i>
                             </button>
@@ -319,13 +173,13 @@
                         </label>
                     </div>
                     
-                    <button type="submit" class="btn-login" id="btnLogin">
+                    <button type="submit" class="btn btn-primary" id="btnLogin" style="width: 100%;">
                         <span id="btnText">
                             <i class="bi bi-box-arrow-in-right"></i>
                             Đăng nhập
                         </span>
                         <span id="btnLoading" class="d-none">
-                            <span class="spinner-border spinner-border-sm"></span>
+                            <span class="spinner"></span>
                             Đang xử lý...
                         </span>
                     </button>
@@ -345,11 +199,14 @@
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Validation & Dialog JS -->
+    <script src="<?php echo BASE_URL; ?>/public/js/validation.js"></script>
     
     <script>
         const BASE_URL = '<?php echo BASE_URL; ?>';
+        
+        // Initialize validator
+        const validator = new FormValidator('loginForm');
         
         // Toggle password visibility
         function togglePassword() {
@@ -367,32 +224,29 @@
             }
         }
         
-        // Show alert
-        function showAlert(message, type = 'danger') {
-            const alertBox = document.getElementById('alertBox');
-            const alertMessage = document.getElementById('alertMessage');
-            
-            alertBox.className = `alert alert-${type}`;
-            alertMessage.textContent = message;
-            alertBox.classList.remove('d-none');
-            
-            // Auto hide after 5 seconds
-            setTimeout(() => {
-                alertBox.classList.add('d-none');
-            }, 5000);
-        }
-        
         // Handle form submit
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            
+            // Clear previous errors
+            validator.clearErrors();
             
             const username = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value;
             const remember = document.getElementById('remember').checked;
             
             // Validate
-            if (!username || !password) {
-                showAlert('Vui lòng nhập đầy đủ thông tin đăng nhập');
+            let isValid = true;
+            
+            if (!validator.validateRequired('username', 'Vui lòng nhập tên đăng nhập')) {
+                isValid = false;
+            }
+            
+            if (!validator.validateRequired('password', 'Vui lòng nhập mật khẩu')) {
+                isValid = false;
+            }
+            
+            if (!isValid) {
                 return;
             }
             
@@ -425,15 +279,16 @@
                     localStorage.setItem('jwt_token', data.token);
                     localStorage.setItem('user', JSON.stringify(data.user));
                     
-                    // Show success message
-                    showAlert(`Chào mừng ${data.user.fullname}!`, 'success');
+                    // Show success dialog
+                    dialog.success(`Chào mừng ${data.user.fullname}!`, 'Đăng nhập thành công');
                     
                     // Redirect to dashboard
                     setTimeout(() => {
                         window.location.href = `${BASE_URL}/dashboard`;
                     }, 1000);
                 } else {
-                    showAlert(data.message || 'Đăng nhập thất bại');
+                    // Show error dialog
+                    dialog.error(data.message || 'Đăng nhập thất bại', 'Lỗi đăng nhập');
                     
                     // Reset button
                     btnLogin.disabled = false;
@@ -442,7 +297,7 @@
                 }
             } catch (error) {
                 console.error('Login error:', error);
-                showAlert('Có lỗi xảy ra. Vui lòng thử lại sau.');
+                dialog.error('Có lỗi xảy ra. Vui lòng thử lại sau.', 'Lỗi hệ thống');
                 
                 // Reset button
                 btnLogin.disabled = false;

@@ -8,8 +8,10 @@ class JWT {
     
     /**
      * Tạo JWT token
+     * @param array $payload Data to encode
+     * @param int $expiration Expiration time in seconds (default: JWT_EXPIRATION)
      */
-    public static function encode($payload) {
+    public static function encode($payload, $expiration = null) {
         $header = [
             'typ' => 'JWT',
             'alg' => JWT_ALGORITHM
@@ -17,7 +19,7 @@ class JWT {
         
         // Add issued at and expiration
         $payload['iat'] = time();
-        $payload['exp'] = time() + JWT_EXPIRATION;
+        $payload['exp'] = time() + ($expiration ?? JWT_EXPIRATION);
         $payload['iss'] = JWT_ISSUER;
         
         $headerEncoded = self::base64UrlEncode(json_encode($header));

@@ -15,6 +15,13 @@ class AuthController extends Controller {
     }
     
     /**
+     * Default index - redirect to login
+     */
+    public function index() {
+        $this->login();
+    }
+    
+    /**
      * Hiển thị trang login
      */
     public function login() {

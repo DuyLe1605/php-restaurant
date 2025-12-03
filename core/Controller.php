@@ -35,6 +35,21 @@ class Controller {
     }
     
     /**
+     * Load layout with content view
+     */
+    public function layout($layout, $data = []) {
+        extract($data);
+        
+        $layoutFile = BASE_PATH . '/app/views/' . $layout . '.php';
+        
+        if (file_exists($layoutFile)) {
+            require_once $layoutFile;
+        } else {
+            die("Layout $layout not found");
+        }
+    }
+    
+    /**
      * JSON response
      */
     public function json($data, $statusCode = 200) {
@@ -42,6 +57,13 @@ class Controller {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode($data, JSON_UNESCAPED_UNICODE);
         exit;
+    }
+    
+    /**
+     * Alias for json() method
+     */
+    public function jsonResponse($data, $statusCode = 200) {
+        return $this->json($data, $statusCode);
     }
     
     /**
@@ -93,5 +115,36 @@ class Controller {
         }
         
         return $errors;
+    }
+    
+    /**
+     * Require authentication - redirect to login if not authenticated
+     */
+    public function requireAuth($allowedRoles = []) {
+        require_once BASE_PATH . '/helpers/JWT.php';
+        
+        $user = JWT::getCurrentUser();
+        
+        if (!$user) {
+            // Not logged in
+            if ($this->isAjax()) {
+                $this->json(['success' => false, 'message' => 'Vui lòng đăng nhập'], 401);
+            } else {
+                $this->redirect('auth/login');
+            }
+            return;
+        }
+        
+        // Check role if specified
+        if (!empty($allowedRoles) && !in_array($user['role'], $allowedRoles)) {
+            if ($this->isAjax()) {
+                $this->json(['success' => false, 'message' => 'Bạn không có quyền truy cập'], 403);
+            } else {
+                die('Access Denied: Bạn không có quyền truy cập trang này.');
+            }
+            return;
+        }
+        
+        return $user;
     }
 }

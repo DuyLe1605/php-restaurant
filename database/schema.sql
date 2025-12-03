@@ -1,7 +1,7 @@
 -- Restaurant Management System Database
 -- Tạo database nếu chưa có
-CREATE DATABASE IF NOT EXISTS restaurant_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE restaurant_db;
+CREATE DATABASE IF NOT EXISTS restaurant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE restaurant;
 
 -- Bảng user với role đơn giản
 CREATE TABLE users (
@@ -42,6 +42,14 @@ CREATE TABLE recipe (
     ingredient_id INT,
     qty DECIMAL(10,3) NOT NULL,
     FOREIGN KEY (menu_id) REFERENCES menu_item(id),
+    FOREIGN KEY (ingredient_id) REFERENCES ingredient(id)
+);
+
+-- Tồn kho hiện tại
+CREATE TABLE inventory_stock (
+    ingredient_id INT PRIMARY KEY,
+    quantity DECIMAL(10,3) DEFAULT 0,
+    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (ingredient_id) REFERENCES ingredient(id)
 );
 
@@ -97,11 +105,18 @@ CREATE TABLE inventory_log (
     FOREIGN KEY (ingredient_id) REFERENCES ingredient(id)
 );
 
--- Bảng bàn ăn
+-- Bảng bàn ăn (cập nhật với QR code)
 CREATE TABLE restaurant_table (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    number VARCHAR(10) UNIQUE,
-    status ENUM('free','occupied','reserved') DEFAULT 'free'
+    table_number VARCHAR(10) NOT NULL,
+    capacity INT DEFAULT 4,
+    status ENUM('free','occupied') DEFAULT 'free',
+    qr_token VARCHAR(50) UNIQUE,
+    qr_generated_at TIMESTAMP NULL,
+    qr_regenerate_count INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_status (status),
+    INDEX idx_qr_token (qr_token)
 );
 
 -- Đơn bán hàng
@@ -132,11 +147,15 @@ CREATE TABLE sale_order_detail (
 -- Chi phí khác
 CREATE TABLE expense (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    expense_type VARCHAR(50),
-    amount DECIMAL(14,2),
+    date DATE NOT NULL,
+    category ENUM('rent','utilities','salary','supplies','marketing','maintenance','other') NOT NULL,
+    amount DECIMAL(14,2) NOT NULL,
     description TEXT,
+    receipt_file VARCHAR(255),
     created_by INT,
-    expense_date DATE
+    expense_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (created_by) REFERENCES users(id)
 );
 
 -- Điều chỉnh/kho kiểm kê
@@ -171,15 +190,76 @@ INSERT INTO users (username, password, fullname, role, active) VALUES
 ('manager', '$2y$10$vI8aWBnW3fID.ZQ4/zo1G.q1lRps.9cGLcZEiGDMVr5yUP1KUOYTa', 'Manager', 'manager', TRUE),
 ('user', '$2y$10$vI8aWBnW3fID.ZQ4/zo1G.q1lRps.9cGLcZEiGDMVr5yUP1KUOYTa', 'User', 'user', TRUE);
 
--- Bàn ăn mẫu
-INSERT INTO restaurant_table (number, status) VALUES
-('B01', 'free'),
-('B02', 'free'),
-('B03', 'free'),
-('B04', 'free'),
-('B05', 'free'),
-('B06', 'free'),
-('B07', 'free'),
-('B08', 'free'),
-('B09', 'free'),
-('B10', 'free');
+-- ================================
+-- BẢNG CUSTOMER ORDERS (QR Order System)
+-- ================================
+
+-- Đơn hàng từ khách quét QR
+CREATE TABLE customer_orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    table_id INT NOT NULL,
+    customer_name VARCHAR(100) NOT NULL,
+    status ENUM('pending', 'confirmed', 'cooking', 'served', 'completed', 'cancelled') DEFAULT 'pending',
+    total_amount DECIMAL(14,2) DEFAULT 0,
+    note TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (table_id) REFERENCES restaurant_table(id),
+    INDEX idx_table (table_id),
+    INDEX idx_status (status),
+    INDEX idx_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Chi tiết món ăn trong đơn
+CREATE TABLE customer_order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    menu_item_id INT NOT NULL,
+    quantity INT NOT NULL DEFAULT 1,
+    price DECIMAL(14,2) NOT NULL,
+    note TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (order_id) REFERENCES customer_orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (menu_item_id) REFERENCES menu_item(id),
+    INDEX idx_order (order_id),
+    INDEX idx_menu_item (menu_item_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ================================
+-- DỮ LIỆU MẪU
+-- ================================
+
+-- Bàn ăn mẫu với QR token
+INSERT INTO restaurant_table (table_number, capacity, status) VALUES
+('B01', 4, 'free'),
+('B02', 4, 'free'),
+('B03', 6, 'free'),
+('B04', 4, 'free'),
+('B05', 2, 'free'),
+('B06', 4, 'free'),
+('B07', 6, 'free'),
+('B08', 4, 'free'),
+('B09', 8, 'free'),
+('B10', 4, 'free');
+
+-- Tạo QR token cho các bàn
+UPDATE restaurant_table 
+SET qr_token = CONCAT('TABLE-', UPPER(SUBSTR(MD5(CONCAT(id, RAND())), 1, 16))),
+    qr_generated_at = NOW()
+WHERE qr_token IS NULL;
+
+-- Món ăn mẫu
+INSERT IGNORE INTO menu_item (code, name, price, description) VALUES
+('M001', 'Phở Bò', 50000, 'Phở bò truyền thống với nước dùng hầm xương'),
+('M002', 'Bún Chả', 45000, 'Bún chả Hà Nội với thịt nướng thơm ngon'),
+('M003', 'Cơm Tấm', 40000, 'Cơm tấm sườn bì chả'),
+('M004', 'Bánh Mì', 25000, 'Bánh mì thịt nguội pate'),
+('M005', 'Gỏi Cuốn', 35000, 'Gỏi cuốn tôm thịt'),
+('M006', 'Nem Rán', 30000, 'Nem rán giòn rụm'),
+('M007', 'Canh Chua', 35000, 'Canh chua cá lóc'),
+('M008', 'Cá Kho Tộ', 55000, 'Cá kho tộ đậm đà'),
+('M009', 'Thịt Kho Tàu', 45000, 'Thịt kho tàu trứng'),
+('M010', 'Rau Muống Xào', 20000, 'Rau muống xào tỏi'),
+('M011', 'Trà Đá', 5000, 'Trà đá mát lạnh'),
+('M012', 'Nước Ngọt', 15000, 'Coca, Pepsi, 7Up'),
+('M013', 'Bia Tiger', 20000, 'Bia Tiger lon');

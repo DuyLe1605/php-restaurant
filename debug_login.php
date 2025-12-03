@@ -115,9 +115,9 @@ try {
     
     echo "<p><strong>SQL to update all users:</strong></p>";
     echo "<pre>";
-    echo "UPDATE users SET password = '$newHash' WHERE username = 'admin';\n";
-    echo "UPDATE users SET password = '$newHash' WHERE username = 'manager';\n";
-    echo "UPDATE users SET password = '$newHash' WHERE username = 'user';";
+    echo "UPDATE 'users' SET 'password' = '$newHash' WHERE 'username' = 'admin';\n";
+    echo "UPDATE 'users' SET 'password' = '$newHash' WHERE 'username' = 'manager';\n";
+    echo "UPDATE 'users' SET 'password' = '$newHash' WHERE 'username' = 'user';";
     echo "</pre>";
     
 } catch (Exception $e) {

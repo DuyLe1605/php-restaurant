@@ -1,392 +1,333 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Restaurant Management</title>
-    
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    
-    <style>
-        :root {
-            --sidebar-width: 260px;
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f8f9fa;
-        }
-        
-        /* Sidebar */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100vh;
-            width: var(--sidebar-width);
-            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            z-index: 1000;
-            transition: all 0.3s;
-            overflow-y: auto;
-        }
-        
-        .sidebar-header {
-            padding: 20px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .sidebar-header h4 {
-            margin: 0;
-            font-weight: 600;
-        }
-        
-        .sidebar-menu {
-            padding: 20px 0;
-        }
-        
-        .menu-item {
-            padding: 12px 20px;
-            color: white;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            transition: all 0.3s;
-        }
-        
-        .menu-item:hover {
-            background: rgba(255,255,255,0.1);
-            color: white;
-        }
-        
-        .menu-item.active {
-            background: rgba(255,255,255,0.2);
-            border-left: 4px solid white;
-        }
-        
-        .menu-item i {
-            width: 25px;
-            margin-right: 10px;
-            font-size: 18px;
-        }
-        
-        /* Main Content */
-        .main-content {
-            margin-left: var(--sidebar-width);
-            min-height: 100vh;
-        }
-        
-        /* Navbar */
-        .navbar-custom {
-            background: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            padding: 15px 30px;
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .user-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-        }
-        
-        /* Content Area */
-        .content-area {
-            padding: 30px;
-        }
-        
-        /* Stats Cards */
-        .stats-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        
-        .stats-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .stats-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            color: white;
-            margin-bottom: 15px;
-        }
-        
-        .stats-card h3 {
-            font-size: 32px;
-            font-weight: 700;
-            margin: 10px 0;
-            color: #333;
-        }
-        
-        .stats-card p {
-            color: #999;
-            margin: 0;
-            font-size: 14px;
-        }
-        
-        .bg-gradient-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        
-        .bg-gradient-success {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-        }
-        
-        .bg-gradient-warning {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-        
-        .bg-gradient-info {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-        
-        /* Dropdown */
-        .dropdown-menu {
-            border: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            border-radius: 10px;
-        }
-        
-        .dropdown-item {
-            padding: 10px 20px;
-        }
-        
-        .dropdown-item:hover {
-            background: #f8f9fa;
-        }
-    </style>
-</head>
-<body>
+<style>
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
 
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="sidebar-header">
-            <i class="bi bi-shop" style="font-size: 40px;"></i>
-            <h4>Restaurant</h4>
-            <small>Management System</small>
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid hsl(var(--border));
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stat-icon.revenue {
+    background: hsl(142.1 76.2% 36.3% / 0.1);
+    color: hsl(142.1 76.2% 36.3%);
+}
+
+.stat-icon.today {
+    background: hsl(221.2 83.2% 53.3% / 0.1);
+    color: hsl(221.2 83.2% 53.3%);
+}
+
+.stat-icon.menu {
+    background: hsl(38 92% 50% / 0.1);
+    color: hsl(38 92% 50%);
+}
+
+.stat-icon.ingredient {
+    background: hsl(280 100% 70% / 0.1);
+    color: hsl(280 65% 60%);
+}
+
+.stat-icon.table {
+    background: hsl(199 89% 48% / 0.1);
+    color: hsl(199 89% 48%);
+}
+
+.stat-icon.order {
+    background: hsl(346 77% 50% / 0.1);
+    color: hsl(346 77% 50%);
+}
+
+.stat-icon.warning {
+    background: hsl(25 95% 53% / 0.1);
+    color: hsl(25 95% 53%);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: hsl(var(--foreground));
+    margin-top: 0.5rem;
+}
+
+.stat-change {
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+.stat-change.positive {
+    color: hsl(142.1 76.2% 36.3%);
+}
+
+.stat-change.negative {
+    color: hsl(0 84.2% 60.2%);
+}
+
+.dashboard-section {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid hsl(var(--border));
+    margin-bottom: 1.5rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.quick-action-btn {
+    padding: 1rem;
+    border: 2px solid hsl(var(--border));
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.quick-action-btn:hover {
+    border-color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.05);
+}
+
+.quick-action-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.quick-action-label {
+    font-weight: 500;
+}
+</style>
+
+<!-- Welcome -->
+<div class="content-header">
+    <h1 class="content-title">Chào mừng, <?= $user['fullname'] ?>! 👋</h1>
+    <p class="content-description">Tổng quan hệ thống quản lý nhà hàng</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Tổng doanh thu</div>
+                <div class="stat-value" id="totalRevenue">0 ₫</div>
+            </div>
+            <div class="stat-icon revenue">
+                <i class="bi bi-currency-dollar"></i>
+            </div>
         </div>
-        
-        <div class="sidebar-menu">
-            <a href="<?php echo BASE_URL; ?>/dashboard" class="menu-item active">
-                <i class="bi bi-speedometer2"></i>
-                <span>Dashboard</span>
-            </a>
-            
-            <a href="#" class="menu-item">
-                <i class="bi bi-box-seam"></i>
-                <span>Nguyên liệu</span>
-            </a>
-            
-            <a href="#" class="menu-item">
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Doanh thu hôm nay</div>
+                <div class="stat-value" id="todayRevenue">0 ₫</div>
+            </div>
+            <div class="stat-icon today">
+                <i class="bi bi-cash-coin"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Món ăn</div>
+                <div class="stat-value" id="menuItems">0</div>
+            </div>
+            <div class="stat-icon menu">
                 <i class="bi bi-egg-fried"></i>
-                <span>Món ăn</span>
-            </a>
-            
-            <a href="#" class="menu-item">
-                <i class="bi bi-box-arrow-in-right"></i>
-                <span>Nhập kho</span>
-            </a>
-            
-            <a href="#" class="menu-item">
-                <i class="bi bi-box-arrow-right"></i>
-                <span>Xuất kho</span>
-            </a>
-            
-            <a href="#" class="menu-item">
-                <i class="bi bi-table"></i>
-                <span>Quản lý bàn</span>
-            </a>
-            
-            <a href="#" class="menu-item">
-                <i class="bi bi-receipt"></i>
-                <span>Đơn hàng</span>
-            </a>
-            
-            <a href="#" class="menu-item">
-                <i class="bi bi-cash-stack"></i>
-                <span>Chi phí</span>
-            </a>
-            
-            <a href="#" class="menu-item">
-                <i class="bi bi-graph-up"></i>
-                <span>Báo cáo</span>
-            </a>
-            
-            <a href="#" class="menu-item">
-                <i class="bi bi-people"></i>
-                <span>Người dùng</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Navbar -->
-        <nav class="navbar-custom">
-            <div class="container-fluid">
-                <div class="d-flex justify-content-between align-items-center w-100">
-                    <h5 class="mb-0">Dashboard</h5>
-                    
-                    <div class="user-info">
-                        <div>
-                            <div class="fw-bold" id="userFullname"><?php echo $user['fullname']; ?></div>
-                            <small class="text-muted" id="userRole">
-                                <?php 
-                                $roleName = [
-                                    'admin' => 'Quản trị viên',
-                                    'manager' => 'Quản lý',
-                                    'user' => 'Nhân viên'
-                                ];
-                                echo $roleName[$user['role']] ?? $user['role']; 
-                                ?>
-                            </small>
-                        </div>
-                        
-                        <div class="dropdown">
-                            <button class="btn user-avatar dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                                <?php echo strtoupper(substr($user['fullname'], 0, 1)); ?>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Thông tin</a></li>
-                                <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Cài đặt</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Content Area -->
-        <div class="content-area">
-            <!-- Welcome -->
-            <div class="mb-4">
-                <h2>Chào mừng, <?php echo $user['fullname']; ?>! 👋</h2>
-                <p class="text-muted">Đây là tổng quan hệ thống quản lý nhà hàng của bạn.</p>
-            </div>
-
-            <!-- Stats Cards -->
-            <div class="row g-4 mb-4">
-                <div class="col-md-3">
-                    <div class="stats-card">
-                        <div class="stats-icon bg-gradient-primary">
-                            <i class="bi bi-box-seam"></i>
-                        </div>
-                        <h3 id="totalIngredients">0</h3>
-                        <p>Tổng nguyên liệu</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-3">
-                    <div class="stats-card">
-                        <div class="stats-icon bg-gradient-success">
-                            <i class="bi bi-egg-fried"></i>
-                        </div>
-                        <h3 id="totalMenuItems">0</h3>
-                        <p>Món ăn</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-3">
-                    <div class="stats-card">
-                        <div class="stats-icon bg-gradient-warning">
-                            <i class="bi bi-table"></i>
-                        </div>
-                        <h3 id="totalTables">10</h3>
-                        <p>Bàn ăn</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-3">
-                    <div class="stats-card">
-                        <div class="stats-icon bg-gradient-info">
-                            <i class="bi bi-receipt"></i>
-                        </div>
-                        <h3 id="totalOrders">0</h3>
-                        <p>Đơn hàng hôm nay</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Recent Activity -->
-            <div class="row">
-                <div class="col-12">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-header bg-white py-3">
-                            <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Hoạt động gần đây</h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="text-center text-muted py-5">
-                                <i class="bi bi-inbox" style="font-size: 48px;"></i>
-                                <p class="mt-3">Chưa có hoạt động nào</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
-
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
-    <script>
-        const BASE_URL = '<?php echo BASE_URL; ?>';
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Nguyên liệu</div>
+                <div class="stat-value" id="ingredients">0</div>
+            </div>
+            <div class="stat-icon ingredient">
+                <i class="bi bi-box-seam"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Số bàn</div>
+                <div class="stat-value" id="tables">0</div>
+            </div>
+            <div class="stat-icon table">
+                <i class="bi bi-table"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Đơn hàng hôm nay</div>
+                <div class="stat-value" id="todayOrders">0</div>
+            </div>
+            <div class="stat-icon order">
+                <i class="bi bi-receipt"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Đơn đang xử lý</div>
+                <div class="stat-value" id="activeOrders">0</div>
+            </div>
+            <div class="stat-icon order">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-header">
+            <div>
+                <div class="stat-label">Nguyên liệu sắp hết</div>
+                <div class="stat-value" id="lowStock">0</div>
+            </div>
+            <div class="stat-icon warning">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="dashboard-section">
+    <div class="section-header">
+        <h3 class="section-title">
+            <i class="bi bi-lightning"></i> Thao tác nhanh
+        </h3>
+    </div>
+    <div class="quick-actions">
+        <a href="<?= BASE_URL ?>/admin/order/create" class="quick-action-btn">
+            <div class="quick-action-icon">📝</div>
+            <div class="quick-action-label">Tạo đơn hàng</div>
+        </a>
+        <a href="<?= BASE_URL ?>/admin/menuitem" class="quick-action-btn">
+            <div class="quick-action-icon">🍽️</div>
+            <div class="quick-action-label">Quản lý món ăn</div>
+        </a>
+        <a href="<?= BASE_URL ?>/admin/ingredient" class="quick-action-btn">
+            <div class="quick-action-icon">📦</div>
+            <div class="quick-action-label">Nhập nguyên liệu</div>
+        </a>
+        <a href="<?= BASE_URL ?>/admin/table" class="quick-action-btn">
+            <div class="quick-action-icon">🪑</div>
+            <div class="quick-action-label">Quản lý bàn</div>
+        </a>
+        <a href="<?= BASE_URL ?>/admin/order" class="quick-action-btn">
+            <div class="quick-action-icon">📋</div>
+            <div class="quick-action-label">Xem đơn hàng</div>
+        </a>
+        <a href="<?= BASE_URL ?>/admin/user" class="quick-action-btn">
+            <div class="quick-action-icon">👥</div>
+            <div class="quick-action-label">Quản lý nhân viên</div>
+        </a>
+    </div>
+</div>
+
+<script>
+// Format tiền VND
+function formatMoney(amount) {
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+}
+
+// Load dashboard stats
+async function loadDashboardStats() {
+    try {
+        const response = await fetch('<?= BASE_URL ?>/dashboard/getStats');
+        const data = await response.json();
         
-        // Logout function
-        function logout() {
-            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
-                // Clear localStorage
-                localStorage.removeItem('jwt_token');
-                localStorage.removeItem('user');
-                
-                // Redirect to logout
-                window.location.href = `${BASE_URL}/auth/logout`;
+        if (data.success) {
+            const stats = data.stats;
+            
+            document.getElementById('totalRevenue').textContent = formatMoney(stats.total_revenue);
+            document.getElementById('todayRevenue').textContent = formatMoney(stats.today_revenue);
+            document.getElementById('menuItems').textContent = stats.menu_items;
+            document.getElementById('ingredients').textContent = stats.ingredients;
+            document.getElementById('tables').textContent = stats.tables;
+            document.getElementById('todayOrders').textContent = stats.today_orders;
+            document.getElementById('activeOrders').textContent = stats.active_orders;
+            document.getElementById('lowStock').textContent = stats.low_stock;
+            
+            // Highlight warning if low stock
+            if (stats.low_stock > 0) {
+                document.getElementById('lowStock').parentElement.parentElement.style.borderColor = 'hsl(25 95% 53%)';
             }
         }
-        
-        // Load dashboard stats (example)
-        async function loadStats() {
-            // TODO: Implement API calls to get real stats
-            // For now, using placeholder values
-        }
-        
-        // Verify token on page load
-        const token = localStorage.getItem('jwt_token');
-        if (!token) {
-            window.location.href = `${BASE_URL}/auth/login`;
-        }
-        
-        // Load stats
-        loadStats();
-    </script>
-</body>
-</html>
+    } catch (error) {
+        console.error('Error loading stats:', error);
+    }
+}
+
+// Load stats on page load
+document.addEventListener('DOMContentLoaded', loadDashboardStats);
+
+// Auto refresh every 30 seconds
+setInterval(loadDashboardStats, 30000);
+</script>

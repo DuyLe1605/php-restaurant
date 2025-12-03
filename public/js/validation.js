@@ -25,21 +25,6 @@ class FormValidator {
         return true;
     }
 
-    // Validate email
-    validateEmail(fieldId, message = "Email không hợp lệ") {
-        const field = document.getElementById(fieldId);
-        const value = field.value.trim();
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (value && !emailRegex.test(value)) {
-            this.addError(fieldId, message);
-            return false;
-        }
-
-        this.removeError(fieldId);
-        return true;
-    }
-
     // Validate min length
     validateMinLength(fieldId, minLength, message = null) {
         const field = document.getElementById(fieldId);

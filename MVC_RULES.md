@@ -454,7 +454,225 @@ app/views/ingredient/create.php
 app/views/ingredient/edit.php
 ```
 
-### 16. Git Ignore Rules
+### 16. UI/UX Rules - Shadcn UI Style
+
+**ALWAYS use Shadcn UI design system:**
+
+```html
+<!-- Include CSS files -->
+<link rel="stylesheet" href="<?php echo BASE_URL; ?>/public/css/shadcn.css" />
+<link
+    rel="stylesheet"
+    href="<?php echo BASE_URL; ?>/public/css/dashboard.css"
+/>
+<!-- For dashboard pages -->
+<script src="<?php echo BASE_URL; ?>/public/js/validation.js"></script>
+```
+
+**Design Principles:**
+
+-   ✅ Minimalist, clean design
+-   ✅ Neutral colors (no bright, flashy colors)
+-   ✅ Subtle shadows and borders
+-   ✅ Consistent spacing and typography
+-   ❌ NO colorful gradients
+-   ❌ NO Bootstrap default styles
+-   ❌ NO flashy animations
+
+**Color Usage:**
+
+```css
+/* Use CSS variables from Shadcn */
+background: hsl(var(--background));
+color: hsl(var(--foreground));
+border: 1px solid hsl(var(--border));
+```
+
+### 17. Form Validation Rules
+
+**NEVER use default browser validation or alert():**
+
+❌ **WRONG:**
+
+```html
+<input type="text" required />
+<!-- Browser default -->
+<script>
+    alert("Error!");
+</script>
+<!-- Alert popup -->
+```
+
+✅ **CORRECT - Use FormValidator class:**
+
+```javascript
+// Initialize validator
+const validator = new FormValidator("formId");
+
+// Validate on submit
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    // Clear previous errors
+    validator.clearErrors();
+
+    // Validate fields
+    let isValid = true;
+
+    if (
+        !validator.validateRequired("username", "Vui lòng nhập tên đăng nhập")
+    ) {
+        isValid = false;
+    }
+
+    if (!validator.validateEmail("email", "Email không hợp lệ")) {
+        isValid = false;
+    }
+
+    if (
+        !validator.validateMinLength(
+            "password",
+            6,
+            "Mật khẩu tối thiểu 6 ký tự"
+        )
+    ) {
+        isValid = false;
+    }
+
+    if (!isValid) {
+        return; // Stop if validation fails
+    }
+
+    // Submit form...
+});
+```
+
+**Available Validation Methods:**
+
+-   `validateRequired(fieldId, message)` - Required field
+-   `validateEmail(fieldId, message)` - Email format
+-   `validateMinLength(fieldId, minLength, message)` - Min length
+-   `validateMaxLength(fieldId, maxLength, message)` - Max length
+-   `validateNumber(fieldId, message)` - Number only
+-   `addError(fieldId, message)` - Manually add error
+-   `removeError(fieldId)` - Remove error
+-   `clearErrors()` - Clear all errors
+-   `hasErrors()` - Check if has errors
+
+### 18. Dialog System Rules
+
+**NEVER use alert(), confirm(), or prompt():**
+
+❌ **WRONG:**
+
+```javascript
+alert("Success!");
+confirm("Are you sure?");
+```
+
+✅ **CORRECT - Use dialog object:**
+
+```javascript
+// Info dialog
+dialog.info("Thông tin đã được lưu");
+
+// Success dialog
+dialog.success("Đăng nhập thành công!");
+
+// Error dialog
+dialog.error("Có lỗi xảy ra", "Lỗi hệ thống");
+
+// Warning dialog
+dialog.warning("Bạn chưa lưu thay đổi");
+
+// Confirm dialog
+dialog.confirm(
+    "Bạn có chắc chắn muốn xóa?",
+    () => {
+        // User clicked confirm
+        deleteItem();
+    },
+    {
+        title: "Xác nhận xóa",
+        confirmText: "Xóa",
+        cancelText: "Hủy",
+    }
+);
+
+// Custom dialog
+dialog.show({
+    title: "Custom Title",
+    message: "Custom message",
+    type: "info", // info, success, error, warning, confirm
+    icon: "bi-info-circle",
+    onConfirm: () => {
+        /* ... */
+    },
+    onCancel: () => {
+        /* ... */
+    },
+});
+```
+
+### 19. Sidebar Rules (Dashboard Layout)
+
+**Sidebar must be collapsible:**
+
+```html
+<!-- Sidebar structure -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <i class="bi bi-shop"></i>
+            <span>Restaurant</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+    </div>
+
+    <nav class="sidebar-menu">
+        <div class="menu-section">
+            <div class="menu-section-title">Menu chính</div>
+            <a href="#" class="menu-item active" data-tooltip="Dashboard">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </div>
+    </nav>
+</aside>
+```
+
+**JavaScript for sidebar:**
+
+```javascript
+const sidebar = document.getElementById("sidebar");
+const sidebarToggle = document.getElementById("sidebarToggle");
+
+// Toggle sidebar
+sidebarToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("collapsed");
+    localStorage.setItem(
+        "sidebarCollapsed",
+        sidebar.classList.contains("collapsed")
+    );
+});
+
+// Load sidebar state
+if (localStorage.getItem("sidebarCollapsed") === "true") {
+    sidebar.classList.add("collapsed");
+}
+```
+
+**Features:**
+
+-   ✅ Click button to collapse/expand
+-   ✅ Save state in localStorage
+-   ✅ Show tooltips when collapsed
+-   ✅ Smooth transitions
+-   ✅ Responsive on mobile
+
+### 20. Git Ignore Rules
 
 Create `.gitignore`:
 
